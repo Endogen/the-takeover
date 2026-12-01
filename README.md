@@ -37,6 +37,23 @@ Shared bits: `components/site/section-heading.tsx`, theme in `app/globals.css`.
 - **Custom utilities** — `text-gradient`, `bg-grid`, `bg-radial-fade` (Tailwind v4 `@utility`) plus `.glow-*` orbs and keyframe animations (`fade-up`, `marquee`, `drift`). All motion respects `prefers-reduced-motion`.
 - **Responsive** — single-column stacking below `sm`, 2–3 column grids from `sm`/`lg`; the mobile menu is a client component with an animated grid-rows collapse.
 
+## How this site was built
+
+This website was created by the open-weight model **[unsloth/Qwen3.8-27B-GGUF](https://huggingface.co/unsloth/Qwen3.8-27B-GGUF)**, running locally, from a single prompt:
+
+> create a modern, great looking one-page website based on next js and https://ui.shadcn.com/
+> it needs to be professional, working fine on a mobile and desktop and be about the following:
+> how AI will take over the world
+
+It took the model **2 hours 41 minutes** to complete, running on this hardware:
+
+| Component | Details                                                                 |
+| --------- | ----------------------------------------------------------------------- |
+| CPU       | Intel Core Ultra 9 285HX                                                |
+| GPU       | NVIDIA RTX PRO 4000 Blackwell Generation Laptop GPU (16 GB VRAM)        |
+| RAM       | 64 GB                                                                   |
+| OS        | Windows 11 Enterprise                                                   |
+
 ## Content disclaimer
 
 The copy is a speculative essay for discussion — dates and figures are illustrative projections, not forecasts.
