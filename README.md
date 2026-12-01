@@ -1,6 +1,10 @@
 # The Takeover — How AI Will Take Over the World
 
+**Live:** [endogen.github.io/the-takeover](https://endogen.github.io/the-takeover/)
+
 A modern, responsive one-page site built with **Next.js 16 (App Router)**, **Tailwind CSS v4**, and **[shadcn/ui](https://ui.shadcn.com/)** (Nova preset, Radix primitives). Dark-first design: deep blue-black canvas with electric violet → cyan accents.
+
+The site is deployed to GitHub Pages automatically on every push to `main` (see `.github/workflows/deploy-pages.yml`).
 
 ## Quick start
 
