@@ -1,36 +1,42 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# The Takeover — How AI Will Take Over the World
 
-## Getting Started
+A modern, responsive one-page site built with **Next.js 16 (App Router)**, **Tailwind CSS v4**, and **[shadcn/ui](https://ui.shadcn.com/)** (Nova preset, Radix primitives). Dark-first design: deep blue-black canvas with electric violet → cyan accents.
 
-First, run the development server:
+## Quick start
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Production:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run build
+npm run start
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Page structure
 
-## Learn More
+| Section        | File                                   | What it does                                        |
+| -------------- | -------------------------------------- | --------------------------------------------------- |
+| Navbar         | `components/site/navbar.tsx`           | Sticky glass nav, scroll state, animated mobile menu (client component) |
+| Hero           | `components/site/hero.tsx`             | Gradient headline, terminal accent card, domain ticker marquee |
+| Thesis         | `components/site/thesis.tsx`           | Three "why it's inevitable" cards                   |
+| Phases         | `components/site/phases.tsx`           | Five-phase vertical timeline                        |
+| Capabilities   | `components/site/capabilities.tsx`     | Six-domain capability grid                          |
+| Signals        | `components/site/signals.tsx`          | Big-number stats band (labeled as projections)      |
+| FAQ            | `components/site/faq.tsx`              | shadcn accordion                                    |
+| Closing/Footer | `components/site/closing.tsx`          | Final CTA + footer                                  |
 
-To learn more about Next.js, take a look at the following resources:
+Shared bits: `components/site/section-heading.tsx`, theme in `app/globals.css`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Design notes
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **Theme** — all tokens live in `app/globals.css`: light fallback under `:root`, the dark palette under `.dark` (the `<html>` element carries the `dark` class). Brand accents are exposed as `--brand-violet` / `--brand-cyan`.
+- **Custom utilities** — `text-gradient`, `bg-grid`, `bg-radial-fade` (Tailwind v4 `@utility`) plus `.glow-*` orbs and keyframe animations (`fade-up`, `marquee`, `drift`). All motion respects `prefers-reduced-motion`.
+- **Responsive** — single-column stacking below `sm`, 2–3 column grids from `sm`/`lg`; the mobile menu is a client component with an animated grid-rows collapse.
 
-## Deploy on Vercel
+## Content disclaimer
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The copy is a speculative essay for discussion — dates and figures are illustrative projections, not forecasts.
